@@ -1,0 +1,72 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "electrostatic-field-visualizer"
+version = "0.1.0"
+description = "A Python application for visualizing electrostatic potential, electric field vectors and test particle motion for systems of point charges."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+
+authors = [
+    { name = "Geometry_Player 1" }
+]
+
+keywords = [
+    "electrostatics",
+    "electric-field",
+    "electric-potential",
+    "physics",
+    "simulation",
+    "visualization",
+    "matplotlib",
+    "tkinter",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+]
+
+
+[project.scripts]
+electrostatic-field-visualizer = "electrostatic_field_visualizer.main:main"
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["electrostatic_field_visualizer*"]
+exclude = [
+    "tests*",
+    "docs*",
+    "examples*",
+    "scripts*",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+
+
+[tool.setuptools]
+include-package-data = true
